@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country</title>
+</head>
+<body>
+    <form>
+        <label for="country">Select a country:</label>
+        <select id="country" name="country" onclick="state()">
+            <option value="Usa">United States</option>
+            <option value="Canada">Canada</option>
+            <option value="Uk">United Kingdom</option>
+            <option value="Australia">Australia</option>
+            <option value="India">India</option>
+        </select>
+    </form>
+    <p id="result" style="color: rgb(105, 177, 208); font-weight: bold; font-size: 18px;"></p>
+</body>
+<script>
+    function state(){
+        var country = document.getElementById("country").value;
+        var result="";
+        switch(country){
+            case "Usa":
+                result = "Washington D.C.";
+                break;
+            case "Canada":
+                result = "Ottawa";
+                break;
+            case "Uk":
+                result = "London";
+                break;
+            case "Australia":
+                result = "Canberra";
+                break;
+            case "India":
+                result = "New Delhi";
+                break;
+        }
+        document.getElementById("result").innerHTML = "The capital of " + country + " is " + result;
+    }
+</script>
+</html>

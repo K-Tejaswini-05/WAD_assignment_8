@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marks</title>
+</head>
+<body>
+    <input type="number" id="sub1" placeholder="Subject-1"/><br>
+    <input type="number" id="sub2" placeholder="Subject-2"/><br>
+    <input type="number" id="sub3" placeholder="Subject-3"/><br>
+    <input type="number" id="sub4" placeholder="Subject-4"/><br>
+    <input type="number" id="sub5" placeholder="Subject-5"/><br>
+    <button onclick="calculateGrade()">Calculate Grade</button>
+    <p id="result" >   </p>
+</body>
+<script>
+    function calculateGrade() {
+        var sub1 = parseFloat(document.getElementById("sub1").value);
+        if(isNaN(sub1) || sub1 < 0 || sub1 > 100) {
+            document.getElementById("result").innerHTML = "Please enter valid marks for Subject-1.";
+            return;
+        }
+        var sub2 = parseFloat(document.getElementById("sub2").value);
+        if(isNaN(sub2) || sub2 < 0 || sub2 > 100) {
+            document.getElementById("result").innerHTML = "Please enter valid marks for Subject-2.";
+            return;
+        }
+        var sub3 = parseFloat(document.getElementById("sub3").value);
+        if(isNaN(sub3) || sub3 < 0 || sub3 > 100) {
+            document.getElementById("result").innerHTML = "Please enter valid marks for Subject-3.";
+            return;
+        }
+        var sub4 = parseFloat(document.getElementById("sub4").value);
+        if(isNaN(sub4) || sub4 < 0 || sub4 > 100) {
+            document.getElementById("result").innerHTML = "Please enter valid marks for Subject-4.";
+            return;
+        }
+        var sub5 = parseFloat(document.getElementById("sub5").value);
+        if(isNaN(sub5) || sub5 < 0 || sub5 > 100) {
+            document.getElementById("result").innerHTML = "Please enter valid marks for Subject-5.";
+            return;
+        }
+        var totalMarks = sub1 + sub2 + sub3 + sub4 + sub5;
+        var averageMarks = totalMarks / 5;
+        var grade = "";
+        if (averageMarks >= 90) {
+            grade = "A";
+        } else if (averageMarks >= 80) {
+            grade = "B";
+        } else if (averageMarks >= 70) {
+            grade = "C";
+        } else if (averageMarks >= 60) {
+            grade = "D";
+        } else {
+            grade = "F";
+        }
+        document.getElementById("result").innerHTML = "Total Marks: " + totalMarks + "<br>Average Marks: " + averageMarks.toFixed(2) + "<br>Grade: " + grade;
+    }
+</script>
+</html>
